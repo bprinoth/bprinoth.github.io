@@ -417,11 +417,24 @@
 							<h4>Species-resolved templates and cross-correlation (development)</h4>
 							<p>ExoAtmoSim now supports generating a full planetary transmission spectrum and all non-bulk molecular templates in one POSEIDON pass with <code>exoatmosim spectrum ... --create-templates</code>. The atmosphere is constructed from the complete chemical composition, preserving its original mean molecular weight and pressure–radius structure; individual gas opacities are then isolated without rebuilding the atmosphere for each species. This can save substantial repeated opacity-loading work.</p>
 							<p>The <code>exoatmosim cc</code> stage prepares high-resolution simulated observations with SYSREM and evaluates species-specific cross-correlation maps in orbital velocity coordinates. The <code>exoatmosim combine</code> stage supports combining compatible maps across selected seeds and VIOLA J/H/K bands using S/N-based weighting. The resulting plots use POSEIDON's CCF normalization; quoted σ-like peaks should not be interpreted as independently calibrated detection probabilities.</p>
-							<pre><code>exoatmosim spectrum data/TRAPPIST-1_b/config_viola_k --seed 0 --create-templates --overwrite
-exoatmosim observe data/TRAPPIST-1_b/config_viola_k --seed 0 --overwrite
-exoatmosim cc data/TRAPPIST-1_b/config_viola_k --seed 0 --species H2O --sysrem 3 --overwrite
-exoatmosim combine --planet "WASP-189 b" --instruments VIOLA_J VIOLA_H VIOLA_K --seeds 1 2 3 4 --species O2 O3 H2O --sysrem 5</code></pre>
-							<p>For controlled injection–recovery tests, the native VIOLA simulator also offers <code>stellar_source blackbody</code> (smooth stellar continuum without PHOENIX absorption lines), optional telluric removal, and per-exposure S/N diagnostics. All of these workflows remain under scientific development and depend on a compatible external POSEIDON installation. See the <a href="https://github.com/bprinoth/ExoAtmoSim/blob/feature/poseidon-cc/CC_QUICKSTART.md" target="_blank" rel="noopener noreferrer">cross-correlation guide</a> and <a href="https://github.com/bprinoth/ExoAtmoSim/pull/10" target="_blank" rel="noopener noreferrer">development pull request</a>.</p>
+							<p>The following are illustrative commands. The first three use one TRAPPIST-1 b configuration; the final command demonstrates combining previously computed products for a separate target, WASP-189 b.</p>
+							<pre><code># Generate spectrum and species templates
+exoatmosim spectrum data/TRAPPIST-1_b/config_viola_k \
+  --seed 0 --create-templates --overwrite
+
+# Produce the simulated observation
+exoatmosim observe data/TRAPPIST-1_b/config_viola_k \
+  --seed 0 --overwrite
+
+# Evaluate an H2O cross-correlation map
+exoatmosim cc data/TRAPPIST-1_b/config_viola_k \
+  --seed 0 --species H2O --sysrem 3 --overwrite
+
+# Separately: combine existing WASP-189 b maps across bands and seeds
+exoatmosim combine --planet "WASP-189 b" \
+  --instruments VIOLA_J VIOLA_H VIOLA_K \
+  --seeds 1 2 3 4 --species O2 O3 H2O --sysrem 5</code></pre>
+							<p>For controlled injection–recovery tests, the native VIOLA simulator also offers <code>stellar_source blackbody</code> (smooth stellar continuum without PHOENIX absorption lines), optional telluric removal, and per-exposure S/N diagnostics. All of these workflows remain under scientific development and depend on a compatible external POSEIDON installation. See the <a href="https://github.com/bprinoth/ExoAtmoSim/blob/main/CC_QUICKSTART.md" target="_blank" rel="noopener noreferrer">cross-correlation guide</a> and <a href="https://github.com/bprinoth/ExoAtmoSim/pull/10" target="_blank" rel="noopener noreferrer">development pull request</a>.</p>
 
 							<h4>Independent synthetic observations</h4>
 							<p>Combine stellar spectra (including PHOENIX), observation schedules, transit geometry, Doppler shifts of stellar and planetary spectra, instrumental wavelength grids and reproducible noise. The general-purpose observing workflow uses a configurable constant signal-to-noise ratio and should not be interpreted as a complete instrument throughput or detector model.</p>
@@ -446,7 +459,7 @@ exoatmosim combine --planet "WASP-189 b" --instruments VIOLA_J VIOLA_H VIOLA_K -
 							</ul>
 							<h3 class="major">Under development</h3>
 							<p>Scientific validation of atmospheric-grid interpolation and PWV calibration, further refinement of instrument-specific throughput, detector noise and sky-emission modeling, emission spectroscopy, and an additional petitRADTRANS radiative-transfer backend. Implemented features above should not be mistaken for fully calibrated observational forecasts.</p>
-							<p><strong>Public code:</strong> <a href="https://github.com/bprinoth/ExoAtmoSim" target="_blank" rel="noopener noreferrer">ExoAtmoSim on GitHub</a>. For integration ideas, new instrument support or collaboration, please <a href="https://github.com/bprinoth/ExoAtmoSim/issues" target="_blank" rel="noopener noreferrer">open an issue</a> or get in touch.</p>
+							<p><strong>Public code:</strong> <a href="https://github.com/bprinoth/ExoAtmoSim" target="_blank" rel="noopener noreferrer">ExoAtmoSim on GitHub</a>. Integration requests are very welcome! If you would like to see another atmospheric chemistry model, radiative-transfer backend, instrument, or observing workflow supported, please <a href="#getintouch">get in touch</a> or <a href="https://github.com/bprinoth/ExoAtmoSim/issues" target="_blank" rel="noopener noreferrer">open a GitHub issue</a>. Ideas, scientific collaborations, and contributions are welcome.</p>
 							<p><a href="https://github.com/bprinoth/ExoAtmoSim" target="_blank" rel="noopener noreferrer" class="button icon brands fa-github">ExoAtmoSim on GitHub</a></p>
 						</article>
 
